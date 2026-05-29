@@ -1,11 +1,10 @@
 import axios from "axios";
 
-const baseURL = "http://localhost:3000";
-
 const api = axios.create({
-  baseURL,
+  baseURL: import.meta.env.VITE_API_URL,
   headers: {
     "Content-Type": "application/json",
+    "ngrok-skip-browser-warning": "true",
   },
 });
 
@@ -21,7 +20,7 @@ const request = async (method, url, data = null, config = {}) => {
       requestConfig.data = data;
     }
 
-    const response = await axios.get(`${import.meta.env.VITE_API_URL}/`)
+    const response = await api(requestConfig);
 
     return response.data;
   } catch (error) {
